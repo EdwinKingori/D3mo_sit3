@@ -16,3 +16,7 @@ function hsGo(i,user){
  if(first){h.classList.add('swap');HST=setTimeout(apply,hsRM()?0:650)}else apply();
 }
 function hsRM(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+/* the cycle only runs while it can be seen: not behind the age gate or in a background tab */
+function hsCanRun(){return !HSP&&!hsRM()&&!document.hidden&&!document.body.classList.contains('locked')}
+document.addEventListener('visibilitychange',()=>{if(!$('#hs'))return;clearTimeout(HST);
+ if(document.hidden||!hsCanRun())return;if(HSI<0)hsGo(-1);else HST=setTimeout(()=>hsGo(HSI+1),4800)});

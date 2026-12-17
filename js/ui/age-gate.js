@@ -21,4 +21,5 @@ $('#agef').addEventListener('submit',e=>{
  let age=now.getFullYear()-y;if(now.getMonth()<m-1||(now.getMonth()===m-1&&now.getDate()<d))age--;
  if(age<18){ss.set('dwb-age','no');lockOut();return}
  ls.set('dwb-age','yes');gate.hidden=true;document.body.classList.remove('locked');
+ if($('#hs'))hsGo(-1);
 });

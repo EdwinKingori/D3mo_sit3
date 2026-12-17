@@ -6,7 +6,7 @@ function setupPage(){
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
  document.querySelectorAll('.fade').forEach(el=>io?io.observe(el):el.classList.add('in'));
  const v=$('#hv');if(v){const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.removeAttribute('autoplay');v.pause();$('#vt').textContent='Play';$('#vt').setAttribute('aria-label','Play the video')}else{try{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(x){}}v.addEventListener('error',()=>v.remove(),true)}
- if($('#hs')){HSP=false;if(!hsRM())HST=setTimeout(()=>hsGo(0),9000)}
+ if($('#hs')){HSP=false;if(hsCanRun())HST=setTimeout(()=>hsGo(0),9000)}
  document.querySelectorAll('.rmap').forEach(rmapSetup);
 }
 function route(){
