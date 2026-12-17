@@ -8,6 +8,7 @@ function setupPage(){
  const v=$('#hv');if(v){const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.removeAttribute('autoplay');v.pause();$('#vt').textContent='Play';$('#vt').setAttribute('aria-label','Play the video')}else{try{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(x){}}v.addEventListener('error',()=>v.remove(),true)}
  if($('#hs')){HSP=false;if(hsCanRun())HST=setTimeout(()=>hsGo(0),9000)}
  document.querySelectorAll('.rmap').forEach(rmapSetup);
+ offscreenSetup();
 }
 function route(){
  lbClose();

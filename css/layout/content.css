@@ -17,4 +17,4 @@ table.t th{color:var(--mute);font-weight:500}
 .fade.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-.rmap.off *{animation-play-state:paused}
+.off,.off *,.off::before,.off::after,.off *::before,.off *::after{animation-play-state:paused!important}

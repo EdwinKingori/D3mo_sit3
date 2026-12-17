@@ -39,7 +39,7 @@ js/
   data/                    products, collections, shop filters, delivery zones
   state/store.js           cart, last order, shop filter/search/sort, totals (saved to localStorage)
   views/                   one file per page; each returns the page HTML
-  ui/                      hero slideshow, route maps (delivery, story), cart drawer, toast, modal, hover zoom, product preview, age gate
+  ui/                      hero slideshow, route maps (delivery, story), off-screen animation pausing, cart drawer, toast, modal, hover zoom, product preview, age gate
   events/                  click, keyboard, search/sort and form handlers
   router.js                hash routing (#shop, #p-..., #cart) and page setup
   main.js                  start-up; loaded last

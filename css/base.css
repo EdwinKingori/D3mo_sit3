@@ -44,3 +44,4 @@ body.home:not(.scrolled) .cartbtn .c{background:#fff;color:#141110}
 @media(max-width:1020px){nav.main{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:10px 20px}
 nav.main.open{display:flex}.menubtn{display:block}.cartbtn{margin-left:0}}
 @media(max-width:560px){.logo .n{font-size:18px}.cartbtn{font-size:0;gap:0}}
+@media(hover:none){header.top,body.home.scrolled header.top{backdrop-filter:none}}

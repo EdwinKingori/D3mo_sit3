@@ -1,5 +1,5 @@
 /* Home hero video */
-.vhero{position:relative;height:100svh;min-height:560px;color:#fff;overflow:hidden;background:#2a2219}
+.vhero{position:relative;height:calc(100svh - var(--dh,0px));min-height:560px;color:#fff;overflow:hidden;background:#2a2219}
 .vhero video,.vhero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vhero .poster{animation:kb 30s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
@@ -12,5 +12,5 @@
 .vhero .cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:#efe6da;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px}
 .vhero button.cue{background:none;border:0;cursor:pointer;font:inherit;font-size:11.5px;min-height:44px}
 .vhero .cue::after{content:"";width:1px;height:42px;background:linear-gradient(#efe6da,transparent);animation:cue 2s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes cue{0%{transform:translateY(-50%) scaleY(0)}50%{transform:none}100%{transform:translateY(50%) scaleY(0)}}
 .vhero .vt{position:absolute;right:20px;bottom:22px;z-index:3;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;min-width:44px;min-height:44px;cursor:pointer;font-size:13px}

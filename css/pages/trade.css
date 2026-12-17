@@ -50,3 +50,4 @@
 @media(max-width:820px){.txs{grid-template-columns:1fr 1fr;row-gap:36px}.txs::before{display:none}.txp{grid-template-columns:1fr}.txp .a,.txp .b{padding:30px 24px}}
 @media(max-width:560px){.tx,.txf{padding:70px 0}.txg,.txs{grid-template-columns:1fr}.chk{grid-template-columns:1fr}.txm div{padding:18px}}
 @media(prefers-reduced-motion:reduce){.tx::after,.tx .eyebrow::before{animation:none}.txc,.txc::before{transition:none}.txc:hover{transform:none}}
+@media(hover:none){.txm{backdrop-filter:none}}
