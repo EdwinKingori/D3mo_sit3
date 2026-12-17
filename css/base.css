@@ -1,0 +1,46 @@
+/* Design tokens, reset, typography, buttons, header and navigation */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8f4,#121010);--ink:light-dark(#1b1917,#f1ece6);--mute:light-dark(#6d675f,#b3aba2);
+--alt:light-dark(#f1ece4,#1b1816);--line:light-dark(#e3dcd2,#332e2a);--card:light-dark(#ffffff,#181514);
+--stage:#dddbd8;--wine:#5a1424;--gold:#b88d4a;--goldd:light-dark(#8a6427,#d8b874);--plum:#73487C;--water:#1d5b86;--dark:#141110}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0 0 .45em;letter-spacing:.005em}
+h1{font-size:clamp(40px,6vw,72px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:26px}
+p{margin:0 0 1em}a{color:inherit}
+img,svg,video{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;padding:12px 13px;border:1px solid var(--line);border-radius:2px;background:var(--card);width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+.eyebrow{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--mute);margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:0;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.gold{background:#fff;border-color:#fff;color:#141110}.btn.gold:hover{background:transparent;color:#fff}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}.btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.on-dark .btn.ghost:hover,.vhero .btn.ghost:hover{background:#fff;color:#141110;border-color:#fff}
+.btn.sm{min-height:42px;padding:0 18px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.link{font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;font-weight:500}
+.demo{background:var(--dark);color:#d9cfc4;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.demo b{color:#fff;font-weight:500}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
+body.home header.top{position:fixed;left:0;right:0;top:var(--dh,34px);background:transparent;border-color:transparent;color:#fff;backdrop-filter:none}
+body.home.scrolled header.top{top:0;background:color-mix(in srgb,var(--bg) 96%,transparent);color:var(--ink);border-color:var(--line);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:18px;height:78px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo .d{background:var(--plum);color:#000;font-weight:700;font-family:Jost,sans-serif;letter-spacing:.04em;padding:3px 9px;border-radius:2px;font-size:18px}
+.logo .n{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;line-height:1.05}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{text-decoration:none;padding:10px 12px;font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:500;border-bottom:1px solid transparent}
+nav.main a:hover,nav.main a.on{border-color:currentColor}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 14px;border:0;background:none;cursor:pointer;font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:500}
+.cartbtn .c{background:var(--ink);color:var(--bg);border-radius:999px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px;letter-spacing:0;font-weight:600}
+body.home:not(.scrolled) .cartbtn .c{background:#fff;color:#141110}
+.menubtn{display:none;min-height:44px;min-width:44px;border:0;background:none;cursor:pointer;margin-left:auto;font-size:22px}
+@media(max-width:1020px){nav.main{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:10px 20px}
+nav.main.open{display:flex}.menubtn{display:block}.cartbtn{margin-left:0}}
+@media(max-width:560px){.logo .n{font-size:18px}.cartbtn{font-size:0;gap:0}}

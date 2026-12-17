@@ -1,0 +1,25 @@
+/* Our story page */
+function vStory(){
+ const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+ const BP=[['Blend','<path d="M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/><path d="M8.5 14.5a3.5 3.5 0 0 0 3.5 3"/>'],
+  ['Filter','<path d="M3.5 5h17l-6.5 7.5V19l-4 1.5v-8z"/>'],
+  ['Bottle','<path d="M10 2.5h4M10.5 2.5v4.2c-2 1-3 2.6-3 4.8v8.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5v-8.5c0-2.2-1-3.8-3-4.8V2.5"/><path d="M7.5 13h9"/>'],
+  ['Quality checks','<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'],
+  ['Excise stamps','<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="2.5 2"/><circle cx="12" cy="12" r="3.5"/>'],
+  ['Batch traceability','<path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/>']];
+ const TL=[['1938','First vines in Dodoma','Missionaries plant the first vineyards in central Tanzania.'],['Today','An established wine business','Sweet, dry and fortified wines from Dodoma grapes, in 750 ml bottles and 5 litre packs.'],['Launch','DEMO arrives in Kenya','Bottled imports reach shops, hotels, restaurants and this online store.'],['Growth','Bottled in Kenya','Bulk wine is bottled near Nairobi in the four DEMO bottle designs.']];
+ const rt='M150,215C135,160 235,125 250,55';
+ const map=`<svg viewBox="0 0 400 260" aria-hidden="true"><defs><pattern id="sydots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#fff" fill-opacity=".08"/></pattern></defs>
+  <rect width="400" height="260" fill="url(#sydots)"/><path class="bd" d="M20,64L390,204"/><text x="318" y="96">KENYA</text><text x="26" y="238">TANZANIA</text>
+  <path id="sy-rt" class="ln" d="${rt}"/><path class="fw" d="${rt}"/>
+  <circle class="pg" cx="150" cy="215" r="6"/><circle class="pk" cx="150" cy="215" r="5"/><circle class="pg" cx="250" cy="55" r="6" style="animation-delay:-1.4s"/><circle class="pk" cx="250" cy="55" r="5"/>
+  <g class="vh"><circle r="8"/><path d="M-4.5-4 5 0-4.5 4-2 0z"/><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#sy-rt"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="6s" repeatCount="indefinite"/></g></svg>`;
+ return`<section class="hero" style="padding-bottom:70px;--img:url(/img/vineyard-c.jpg)"><div class="wrap" style="grid-template-columns:1fr"><div><div class="crumb" style="color:#e6c9b8"><a href="#home">Home</a> / Our story</div><h1>Affordable, not ordinary</h1><p>A modern African wine brand, proud of its roots, quietly sophisticated and never pretentious.</p></div></div></section>
+ <section class="band"><div class="wrap story"><div class="prose"><h2 style="margin-top:0">Where the wine comes from</h2><p>Missionaries planted the first vines around Dodoma between 1938 and 1940. The region&rsquo;s long dry season lets the grapes ripen twice a year, and central Tanzania has grown into East Africa&rsquo;s most established wine country.</p><p>Demo Winery and Bottling builds on an established Tanzanian wine business and its Dodoma grapes, which already produce sweet and dry wines and a fortified sweet red. In Kenya the wine takes a new identity, new bottles and a new standard of service.</p><h2>How we bottle</h2><p>We begin by importing finished wine from Dodoma so that the brand, its trade accounts and its customers grow from the first month. Once demand is proven, the wine will arrive in bulk to be blended, filtered and bottled at a facility near Nairobi, with quality checks, excise stamps on every bottle and traceability for every batch.</p>
+  <div class="sbw fade"><span class="sbt" aria-hidden="true"><i></i></span><ol class="sbp">${BP.map(b=>`<li><span class="sbn">${ic(b[1])}</span>${b[0]}</li>`).join('')}</ol></div>
+  <h2>What we stand for</h2><p>Quality, African pride, hospitality, innovation and responsibility. We want more Kenyans to enjoy wine in a way that feels welcoming and their own.</p>
+  <ul class="svl fade" aria-hidden="true">${['Quality','African pride','Hospitality','Innovation','Responsibility'].map((v,i)=>`<li style="--i:${i}">${v}</li>`).join('')}</ul></div>
+ <div class="sya"><div class="syr rmap"><div class="syb"><span>From vine to glass</span><span class="ill">Schematic</span></div>
+  <div class="cv" role="img" aria-label="Illustration of wine travelling from the vineyards of Dodoma in Tanzania to Nairobi in Kenya.">${map}<span class="syl" style="left:37.5%;top:82.7%"><b>Dodoma, Tanzania</b>Vineyards since 1938</span><span class="syl al" style="left:62.5%;top:21.2%"><b>Nairobi, Kenya</b>Shops, hotels and online</span></div>
+  <p class="syc">Finished wine comes from Dodoma first. Once demand is proven, wine arrives in bulk to be bottled near Nairobi.</p></div>
+ <div class="steps tl fade">${TL.map((s,i)=>`<div class="step" style="--i:${i}"><span class="yr" style="font-size:17px">${s[0]}</span><i class="nd" aria-hidden="true"></i><div><b>${s[1]}</b><p>${s[2]}</p></div></div>`).join('')}</div></div></div></section>`}

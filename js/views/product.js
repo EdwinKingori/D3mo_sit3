@@ -1,0 +1,21 @@
+/* Product page */
+function vProduct(p){
+ const c=COLL[p.coll];
+ const rel=P.filter(x=>x.id!==p.id&&(x.coll===p.coll||x.tags.some(t=>p.tags[0]===t))).slice(0,4);
+ const wine=p.tags.includes('wine');
+ const tabs=[['Details',`<dl class="spec"><dt>Product</dt><dd>${p.name}</dd><dt>Size</dt><dd>${p.size}</dd>${p.abv?`<dt>Alcohol</dt><dd>${p.abv} ABV</dd>`:''}<dt>Closure</dt><dd>${p.closure}</dd><dt>Serve</dt><dd>${p.temp}</dd><dt>Origin</dt><dd>${wine?'Dodoma, Tanzania. Bottled for Demo Winery and Bottling, Kenya':'Kenya. Bottled by Demo Winery and Bottling'}</dd></dl><p class="note" style="margin-top:12px">Specifications are demonstration values and will be confirmed with suppliers before launch.</p>`],
+ ['Pairing',`<p>${p.pair}</p>`],
+ ['Origin',wine?`<p>The grapes are grown around Dodoma in central Tanzania, where vines have been cultivated since the late 1930s and the dry climate allows two harvests a year. In the launch phase the wine arrives in finished bottles; in the growth phase it will be blended, filtered and bottled at our facility near Nairobi, with every batch traceable from tank to bottle.</p>`:`<p>Our water range is bottled alongside the wine under the same quality system, so that hotels, restaurants and offices can order wine and water from one supplier.</p>`],
+ ['Bottle design',c?`<p><b>${c.t} concept, ${c.m.toLowerCase()}.</b> ${c.d}</p><p class="note">${c.t} is a working design reference and is not printed on the bottle. The directors will choose the final commercial names.</p>${p.concept?`<p class="note">The image is a three dimensional render of the consultants' concept model in Section Nine of the proposal. It is not a photograph of a manufactured product, and form, colour and capacity still need validation by the glass maker.</p>`:''}`:`<p>Every product carries the DEMO WINERY AND BOTTLING identity and a neutral geometric placeholder emblem, pending the final brand names.</p>`],
+ ['Responsible drinking',`<p>${wine?'Not for sale to persons under the age of 18. Identity is checked at delivery, deliveries are made only within licensed hours, and orders are refused to anyone under 18 or visibly intoxicated. Please enjoy wine in moderation and never drink and drive.':'Water products are available to all customers. Orders that include wine are age checked at delivery.'}</p>`]];
+ return`<div class="wrap"><div class="crumb" style="padding-top:20px"><a href="#home">Home</a> / <a href="#shop">Shop</a>${c?` / <a href="#shop-${p.coll}">${c.t}</a>`:''} / ${p.style}</div>
+ <div class="pd"><div class="pdm"><button class="stage zm" data-pv="${p.id}" style="--z:2.6" aria-label="Open a large preview of ${p.name}">${art(p,{eager:1})}</button>${GAL(p).length>1?`<div class="pdv">${GAL(p).map((g,j)=>`<button class="${j?'':'on'}" data-pdv="${g}" aria-label="Show ${GALT(p)[j].toLowerCase()}"><img src="${g}" alt=""></button>`).join('')}</div>`:''}<p class="note zmh">Hover over the image to zoom in. Click it for a large preview.</p></div>
+ <div><div class="note">${c?c.t+' collection · '+c.m:p.coll==='gift'?'Gifts and cases':'DEMO water range'}</div><h1 style="font-size:clamp(30px,4vw,44px)">${p.name}</h1>
+ <div class="price" style="font-size:26px">${p.was?`<s>${ksh(p.was)}</s>`:''}${ksh(p.price)}</div>
+ <div class="chips"><span>${p.size}</span>${p.abv?`<span>${p.abv} ABV</span>`:''}<span>${p.style}</span>${p.badge?`<span>${p.badge}</span>`:''}</div>
+ <p>${p.notes}</p>
+ <div class="buy"><div class="qty" aria-label="Quantity"><button data-pq="-1" aria-label="Fewer">&minus;</button><span id="pq">1</span><button data-pq="1" aria-label="More">+</button></div><button class="btn" data-addq="${p.id}">Add to cart</button></div>
+ <p class="note"><b style="color:#2f7a4a">In stock in Nairobi.</b> Order before 2pm for same day delivery in Nairobi, or 1 to 3 working days to other towns.${wine?' ID required at delivery.':''}</p>
+ <div class="tabs" role="tablist">${tabs.map((t,i)=>`<button role="tab" data-tab="${i}" class="${i?'':'on'}">${t[0]}</button>`).join('')}</div>
+ ${tabs.map((t,i)=>`<div class="panel" data-panel="${i}"${i?' hidden':''}>${t[1]}</div>`).join('')}</div></div>
+ <section style="padding-bottom:60px"><h2 style="font-size:28px">You may also like</h2><div class="grid">${rel.map(card).join('')}</div></section></div>`}

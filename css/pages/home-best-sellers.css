@@ -1,0 +1,12 @@
+/* Best sellers ranges */
+.ladder{display:flex;flex-wrap:wrap;gap:0;margin:0 0 22px;border:1px solid var(--line);border-radius:999px;overflow:hidden;width:max-content;max-width:100%}
+.ladder span{padding:8px 16px;font-size:13px;letter-spacing:.06em;color:var(--mute);border-left:1px solid var(--line);white-space:nowrap}
+.ladder span:first-child{border-left:0}
+.bsbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.bs{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:background .25s,color .25s,border-color .25s}
+.bs span{color:var(--mute);letter-spacing:0;margin-left:4px}
+.bs:hover{border-color:var(--ink)}
+.bs.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bs.on span{color:inherit;opacity:.7}
+.card[hidden]{display:none!important}
+@media(max-width:600px){.ladder{border-radius:12px}.ladder span{padding:6px 11px;font-size:12px}}
