@@ -20,7 +20,7 @@ This is a demonstration only. Products, prices and details are illustrative, no 
 
 ## How it is built
 
-A plain static site: index.html (markup only), the css and js folders, the img folder (photos and the hero drone film hero.mp4), vercel.json and robots.txt.
+A plain static site: index.html (markup only), the css and js folders, the img folder (photos, the hero drone film hero.mp4 and the site icons in img/icons), favicon.ico, vercel.json and robots.txt.
 No build step, no server code, no database. The cart and the age check are kept in the visitor's browser (localStorage).
 Fonts load from Google Fonts, so viewing the site needs an internet connection.
 
